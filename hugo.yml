@@ -104,6 +104,13 @@ outputs:
   home:
     - HTML
     - RSS
+module:
+  mounts:
+    - source: assets
+      target: assets
+    # Lets list pages resize the share images; static/ still serves the originals.
+    - source: static/images/posts
+      target: assets/images/posts
 taxonomies:
   tag: tags
 markup:
