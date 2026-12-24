@@ -1,0 +1,14 @@
+{{- /* One post in a list. The title link covers the whole preview, so the image needs neither a link nor alt text. */ -}}
+<article class="devlog-post-preview">
+  {{- with partial "post-image.html" . }}
+    {{- $src := . | relURL }}
+    {{- with resources.Get . }}{{ $src = (.Resize "800x webp").RelPermalink }}{{ end }}
+    <img src="{{ $src }}" alt="" width="800" height="420" loading="lazy" decoding="async" />
+  {{- end }}
+  <div>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="devlog-summary">{{ partial "utils/page-description.html" . }}</p>
+    <div class="devlog-tags">{{ partial "tags.html" (dict "context" .) }}</div>
+  </div>
+</article>
