@@ -1,0 +1,9 @@
+{{- /* Share image: front matter, then static/images/posts/<file name>.<language>.png, then the site default. */ -}}
+{{- $image := index (site.Params.images | default slice) 0 -}}
+{{- if .File -}}
+  {{- /* TranslationBaseName cuts "acor-v0.3.0.ko.md" to "acor-v0". */ -}}
+  {{- $own := printf "images/posts/%s.%s.png" (replaceRE `(\.(ko|en))?\.md$` "" .File.LogicalName) .Language.Lang -}}
+  {{- if and .IsPage (fileExists (printf "static/%s" $own)) -}}{{- $image = $own -}}{{- end -}}
+{{- end -}}
+{{- with .Params.images -}}{{- $image = index . 0 -}}{{- end -}}
+{{- return $image -}}

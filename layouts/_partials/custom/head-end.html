@@ -10,7 +10,7 @@
 {{- if and .IsPage (eq .Section "posts") }}
   {{- $iso := "2006-01-02T15:04:05-07:00" }}
   {{- $author := dict "@type" "Person" "name" site.Params.author.name "url" ("about/" | absLangURL) }}
-  {{- $ld := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" (partial "utils/page-description.html" . | strings.TrimSpace | htmlUnescape) "datePublished" (.PublishDate.Format $iso) "dateModified" (.Lastmod.Format $iso) "inLanguage" .Language.Lang "mainEntityOfPage" .Permalink "url" .Permalink "image" (index site.Params.images 0 | absURL) "keywords" (delimit (.Params.tags | default slice) ", ") "author" $author "publisher" $author }}
+  {{- $ld := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" (partial "utils/page-description.html" . | strings.TrimSpace | htmlUnescape) "datePublished" (.PublishDate.Format $iso) "dateModified" (.Lastmod.Format $iso) "inLanguage" .Language.Lang "mainEntityOfPage" .Permalink "url" .Permalink "image" (partial "post-image.html" . | absURL) "keywords" (delimit (.Params.tags | default slice) ", ") "author" $author "publisher" $author }}
   <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
 {{- else if .IsHome }}
   <meta name="naver-site-verification" content="c91c2f4cce3d74c43886decdda10064a3f78fb50" />
