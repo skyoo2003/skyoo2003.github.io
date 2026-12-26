@@ -430,6 +430,67 @@ POSTS = {
         {"ko": "TLA+로 찾은\n경쟁 조건", "en": "A race condition\nfound with TLA+"},
         [art("cage", cx=860, w=250, h=360), art("hummingbird", cx=1075, cy=215, w=190)],
     ),
+    "acor-cluster-reload-default": (
+        ACOR,
+        {"ko": "기본값 때문에\n길어진 장애", "en": "A default that\nslowed recovery"},
+        [art("hourglass", swap=True)],
+    ),
+    "acor-lost-replies-late-scripts": (
+        ACOR,
+        {"ko": "재시도가 깨뜨린\nLua 스크립트", "en": "Retries that broke\nLua scripts"},
+        [art("snail", w=460)],
+    ),
+    "kvs-large-write-stops-raft": (
+        KVS,
+        {"ko": "클러스터를 멈춘\n쓰기 하나", "en": "The write that\nstopped a cluster"},
+        [art("whale", cx=930, w=460)],
+    ),
+    "kvs-shared-flush": (KVS, {"ko": "fsync 한 번을\n나눠 쓰기", "en": "Sharing one\nfsync"}, [art("funnel")]),
+    "kvs-torn-write-or-damage": (
+        KVS,
+        {"ko": "잘린 로그와\n손상된 로그", "en": "Torn write\nor damage?"},
+        [art("scissors")],
+    ),
+    "kvs-restarted-node-answered-zero": (
+        KVS,
+        {"ko": "재시작한 노드의\nDBSIZE 0", "en": "DBSIZE 0 after\na restart"},
+        [art("owl")],
+    ),
+    "devcloud-200-but-wrong": (
+        DEVCLOUD,
+        {"ko": "200인데\n틀렸다", "en": "200\nbut wrong"},
+        [art("thermometer", erase=[(0.24, 0, 0.73, 1), (0, 0.95, 1, 1)])],
+    ),
+    "devcloud-exhaustive-interleavings": (
+        DEVCLOUD,
+        {"ko": "실행 순서를\n모두 돌려 보기", "en": "Testing every\npossible order"},
+        [art("dice", swap=True)],
+    ),
+    "devcloud-sqlite-in-go": (
+        DEVCLOUD,
+        {"ko": "Go와 SQLite\n기본값 바꾸기", "en": "SQLite defaults\nto change in Go"},
+        [art("valve", w=460)],
+    ),
+    "devcloud-file-and-metadata": (
+        DEVCLOUD,
+        {"ko": "파일과 DB를\n함께 바꾸기", "en": "A file and a DB,\none commit"},
+        [art("frog-switch-railway-track", swap=True)],
+    ),
+    "locite-copied-file-weak-evidence": (
+        LOCITE,
+        {"ko": "파일을 복사하자\n사라진 답", "en": "Copied files,\nlost answers"},
+        [art("penguin", cx=865, w=230, h=360, swap=True), art("penguin", cx=1055, w=230, h=360, swap=True)],
+    ),
+    "locite-fixing-the-eval-set": (
+        LOCITE,
+        {"ko": "RAG 평가셋의\n버그 고치기", "en": "Fixing bugs in a\nRAG eval set"},
+        [art("balance", w=460, swap=True)],
+    ),
+    "locite-broken-pdf-text-layer": (
+        LOCITE,
+        {"ko": "검색되지 않는\nPDF 찾기", "en": "PDFs that search\ncannot find"},
+        [art("typewriter", w=430)],
+    ),
 }
 
 
